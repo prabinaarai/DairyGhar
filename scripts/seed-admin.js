@@ -24,7 +24,7 @@ const UserSchema = new mongoose.Schema(
 
 const User = mongoose.models.User || mongoose.model("User", UserSchema);
 
-const MONGODB_URI = process.env.MONGODB_URI || "mongodb+srv://admin:admin@cluster0.mongodb.net/dairyghar?retryWrites=true&w=majority";
+const MONGODB_URI = process.env.MONGODB_URI;
 
 async function seed() {
     if (!MONGODB_URI) {
