@@ -3,6 +3,7 @@ import Product from "@/models/Product";
 import Link from "next/link";
 import DeleteButton from "@/app/components/DeleteButton";
 import { dummyProducts } from "@/lib/dummyData";
+import { logout } from "@/app/actions";
 
 async function getProducts() {
   const isConnected = await connectDB();
@@ -25,12 +26,19 @@ export default async function AdminPage() {
     <div className="p-8 max-w-6xl mx-auto">
       <div className="flex justify-between items-center mb-8">
         <h1 className="text-3xl font-bold text-gray-800">Admin Dashboard</h1>
-        <Link
-          href="/admin/add"
-          className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg transition-colors shadow-md"
-        >
-          Add New Product
-        </Link>
+        <div className="flex gap-4">
+          <Link
+            href="/admin/add"
+            className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg transition-colors shadow-md"
+          >
+            Add New Product
+          </Link>
+          <form action={logout}>
+            <button className="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-lg transition-colors shadow-md">
+              Logout
+            </button>
+          </form>
+        </div>
       </div>
 
       <div className="bg-white shadow-md rounded-lg overflow-hidden">
