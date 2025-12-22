@@ -1,43 +1,52 @@
-export default function Products() {
+import { connectDB } from "@/lib/db";
+import Product from "@/models/Product";
+import { dummyProducts } from "@/lib/dummyData";
+import ProductCard from "./ProductCard";
+
+async function getProducts() {
+  const isConnected = await connectDB();
+  if (!isConnected) return dummyProducts;
+
+  try {
+    const products = await Product.find().limit(6).sort({ createdAt: -1 });
+    if (products.length === 0) return dummyProducts;
+    return JSON.parse(JSON.stringify(products));
+  } catch (error) {
+    console.error("Error fetching products:", error);
+    return dummyProducts;
+  }
+}
+
+export default async function Products() {
+  const products = await getProducts();
+
   return (
-    <section id="products" className="products">
-      <h2 style={{ margin: "6px 6% 18px" }}>Popular Products</h2>
-      <div className="prod-grid">
-        <article className="prod">
-          <img src="https://images.unsplash.com/photo-1603354350469-1c5b30a6d7b4?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Fresh Milk" />
-          <div className="prod-body">
-            <h4>Fresh Cow Milk</h4>
-            <p className="muted">500 ml — pasteurized</p>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 10 }}>
-              <div className="price">Rs. 120</div>
-              <a href="#" className="cta" style={{ padding: "8px 12px", borderRadius: 8 }}>Buy</a>
-            </div>
-          </div>
-        </article>
+    <section id="products" className="py-20 bg-gray-50">
+      <div className="container mx-auto px-6">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl font-bold text-gray-900 mb-4">Our Fresh Products</h2>
+          <p className="text-gray-600 max-w-2xl mx-auto">
+            Straight from our farm to your doorstep. Experience the taste of purity with our range of dairy products.
+          </p>
+        </div>
 
-        <article className="prod">
-          <img src="https://images.unsplash.com/photo-1541542684-7c5a4f3e9b4b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Paneer" />
-          <div className="prod-body">
-            <h4>Homemade Paneer</h4>
-            <p className="muted">200 g — soft and fresh</p>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 10 }}>
-              <div className="price">Rs. 220</div>
-              <a href="#" className="cta" style={{ padding: "8px 12px", borderRadius: 8 }}>Buy</a>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {products.length === 0 ? (
+            <div className="col-span-full text-center text-gray-500">
+              No products available at the moment.
             </div>
-          </div>
-        </article>
+          ) : (
+            products.map((product) => (
+              <ProductCard key={product._id} product={product} />
+            ))
+          )}
+        </div>
 
-        <article className="prod">
-          <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Yogurt" />
-          <div className="prod-body">
-            <h4>Natural Yogurt</h4>
-            <p className="muted">400 g — creamy & probiotic</p>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 10 }}>
-              <div className="price">Rs. 160</div>
-              <a href="#" className="cta" style={{ padding: "8px 12px", borderRadius: 8 }}>Buy</a>
-            </div>
-          </div>
-        </article>
+        <div className="text-center mt-12">
+          <a href="/products" className="inline-block border-2 border-green-600 text-green-600 hover:bg-green-600 hover:text-white px-8 py-3 rounded-full font-semibold transition-all">
+            View All Products
+          </a>
+        </div>
       </div>
     </section>
   );

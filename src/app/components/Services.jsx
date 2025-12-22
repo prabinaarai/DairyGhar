@@ -1,42 +1,27 @@
 export default function Services() {
   return (
-    <section id="services" style={{ padding: "60px 6%", maxWidth: "1180px", margin: "0 auto" }}>
-      <div className="center" style={{ maxWidth: 600, margin: "0 auto 30px" }}>
-        <h2 style={{ marginBottom: 8 }}>Our Products</h2>
-        <div style={{ color: "var(--accent)", fontSize: 20, lineHeight: 1, marginBottom: 12 }}>
-          <span style={{ fontWeight: 700, display: "inline-block", transform: "rotate(180deg)" }}>🍃</span>
-          <span style={{ fontSize: 10, verticalAlign: "top" }}>🌿</span>
-        </div>
-        <p className="muted">Consectetur adipisicing elit sed do eiusmod tempor incididunt ut labore et dole magna aliqua. Ut enim ad minim veniam quis nostrud exercitation.</p>
-      </div>
-
-      <div className="services-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 20 }}>
-        <div className="service-card" style={{ background: "white", padding: 25, borderRadius: 12, boxShadow: "0 5px 15px rgba(0,0,0,0.05)", textAlign: "center" }}>
-          <img src="https://via.placeholder.com/80x80/FFFFFF?text=🥛" alt="Milk" style={{ width: 80, height: 80, marginBottom: 15 }} />
-          <h3 style={{ margin: "0 0 8px" }}>Milk</h3>
-          <p className="muted" style={{ fontSize: 14, marginBottom: 15 }}>Dolor sit amet consectetur and the adipisicing elitd do eiusmod.</p>
-          <a href="#" style={{ color: "var(--accent)", fontWeight: 600, textDecoration: "none" }}>Read More</a>
+    <section id="services" className="py-20 bg-white">
+      <div className="container mx-auto px-6">
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <h2 className="text-4xl font-bold text-gray-900 mb-4">Our Services</h2>
+          <p className="text-gray-600">
+            We provide a wide range of dairy services to ensure you get the best quality products.
+          </p>
         </div>
 
-        <div className="service-card" style={{ background: "white", padding: 25, borderRadius: 12, boxShadow: "0 5px 15px rgba(0,0,0,0.05)", textAlign: "center" }}>
-          <img src="https://via.placeholder.com/80x80/FFFFFF?text=🧈" alt="Butter" style={{ width: 80, height: 80, marginBottom: 15 }} />
-          <h3 style={{ margin: "0 0 8px" }}>Butter</h3>
-          <p className="muted" style={{ fontSize: 14, marginBottom: 15 }}>Dolor sit amet consectetur and the adipisicing elitd do eiusmod.</p>
-          <a href="#" style={{ color: "var(--accent)", fontWeight: 600, textDecoration: "none" }}>Read More</a>
-        </div>
-
-        <div className="service-card" style={{ background: "white", padding: 25, borderRadius: 12, boxShadow: "0 5px 15px rgba(0,0,0,0.05)", textAlign: "center" }}>
-          <img src="https://via.placeholder.com/80x80/FFFFFF?text=☕" alt="Cream" style={{ width: 80, height: 80, marginBottom: 15 }} />
-          <h3 style={{ margin: "0 0 8px" }}>Cream</h3>
-          <p className="muted" style={{ fontSize: 14, marginBottom: 15 }}>Dolor sit amet consectetur and the adipisicing elitd do eiusmod.</p>
-          <a href="#" style={{ color: "var(--accent)", fontWeight: 600, textDecoration: "none" }}>Read More</a>
-        </div>
-
-        <div className="service-card" style={{ background: "white", padding: 25, borderRadius: 12, boxShadow: "0 5px 15px rgba(0,0,0,0.05)", textAlign: "center" }}>
-          <img src="https://via.placeholder.com/80x80/FFFFFF?text=🧀" alt="Cheese" style={{ width: 80, height: 80, marginBottom: 15 }} />
-          <h3 style={{ margin: "0 0 8px" }}>Cheese</h3>
-          <p className="muted" style={{ fontSize: 14, marginBottom: 15 }}>Dolor sit amet consectetur and the adipisicing elitd do eiusmod.</p>
-          <a href="#" style={{ color: "var(--accent)", fontWeight: 600, textDecoration: "none" }}>Read More</a>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {[
+            { title: "Milk", icon: "🥛", desc: "Fresh cow and buffalo milk delivered daily." },
+            { title: "Butter", icon: "🧈", desc: "Homemade style butter, rich and creamy." },
+            { title: "Cream", icon: "☕", desc: "Thick fresh cream for your culinary needs." },
+            { title: "Cheese", icon: "🧀", desc: "Artisanal cheese made from fresh milk." },
+          ].map((service, index) => (
+            <div key={index} className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all border border-gray-100 text-center group">
+              <div className="text-6xl mb-6 transform group-hover:scale-110 transition-transform duration-300">{service.icon}</div>
+              <h3 className="text-xl font-bold text-gray-900 mb-3">{service.title}</h3>
+              <p className="text-gray-600 text-sm mb-6">{service.desc}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
